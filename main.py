@@ -1,7 +1,7 @@
+import modulo_limpieza_filtrado as mlf
+# --- INICIO BLOQUE GENERADO CON IA ---
 import subprocess
 import sys
-import modulo_limpieza_filtrado as mlf
-
 def ejecutar_script(nombre_archivo):
     """Ejecuta un módulo de scraping respetando el entorno de Python actual."""
     print(f"\n🚀 Ejecutando módulo: {nombre_archivo} ...")
@@ -10,7 +10,7 @@ def ejecutar_script(nombre_archivo):
         print(f"✅ {nombre_archivo} finalizado correctamente.")
     else:
         print(f"⚠️ {nombre_archivo} terminó con errores (código {resultado.returncode}).")
-
+# --- FIN BLOQUE GENERADO CON IA ---
 def ejecutar_pipeline_completo():
     """Flujo completo ETL: Fase 1 -> Fase 2 -> Fase 3 (Limpieza y Homogeneización)."""
     print("\n=== INICIANDO PIPELINE COMPLETO DE EXTRACCIÓN Y LIMPIEZA ===")

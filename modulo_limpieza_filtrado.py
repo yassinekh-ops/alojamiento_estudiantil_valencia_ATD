@@ -1,5 +1,5 @@
 import pandas as pd
-import os
+import os # Comprueba si existen archivos en disco y gestiona rutas del sistema.
 
 ARCHIVO_HOUSING = "housing_valencia_final.csv"
 ARCHIVO_IDEALISTA = "idealista_valencia_final.csv"
@@ -11,7 +11,6 @@ def limpiar_y_homogeneizar():
     elimina duplicados/errores, extrae características y guarda el dataset limpio.
     """
     print("\n--- INICIANDO LIMPIEZA, INTEGRACIÓN Y HOMOGENEIZACIÓN ---")
-    
     if not os.path.exists(ARCHIVO_HOUSING) or not os.path.exists(ARCHIVO_IDEALISTA):
         print("❌ Error: Faltan los archivos CSV de la Fase 2. Ejecuta primero la extracción.")
         return None
@@ -25,12 +24,13 @@ def limpiar_y_homogeneizar():
         'calle': 'zona_calle',
         'descripcion_profunda': 'descripcion'
     })
-
+# --- INICIO BLOQUE GENERADO CON IA ---
     df_idealista['ciudad'] = df_idealista['titulo_zona'].apply(
         lambda x: str(x).split(',')[-1].strip() if pd.notnull(x) else 'Valencia'
     )
     if 'descripcion' in df_idealista.columns:
         df_idealista = df_idealista.drop(columns=['descripcion'])
+
     df_idealista = df_idealista.rename(columns={
         'precio_eur': 'precio',
         'titulo_zona': 'zona_calle',
@@ -44,11 +44,12 @@ def limpiar_y_homogeneizar():
     )
 
     total_inicial = len(df_master)
+# --- FIN BLOQUE GENERADO CON IA ---
 
     # 2. Homogeneización y filtrado de datos sucios
     # Convertir precio a número y filtrar valores nulos o irreales (ej. < 100€ o > 2000€)
-    df_master['precio'] = pd.to_numeric(df_master['precio'], errors='coerce')
-    df_master = df_master.dropna(subset=['precio', 'url'])
+    df_master['precio'] = pd.to_numeric(df_master['precio'], errors='coerce') # Convierte a NaN cualquier dato que no sea un número en lugar de detener el programa con un error.
+    df_master = df_master.dropna(subset=['precio', 'url']) # Elimina la fila solo si falta el precio o la URL (los datos obligatorios)
     df_master = df_master[(df_master['precio'] >= 100) & (df_master['precio'] <= 2000)]
 
     # Homogeneizar nombres de ciudad (ej. "València" -> "Valencia")
@@ -62,6 +63,7 @@ def limpiar_y_homogeneizar():
     # Eliminar anuncios duplicados por URL
     df_master = df_master.drop_duplicates(subset=['url'], keep='first')
 
+# --- INICIO BLOQUE GENERADO CON IA ---
     # 3. Extracción de características (Minería de texto)
     desc_lower = df_master['descripcion'].astype(str).str.lower()
     df_master['aire_acondicionado'] = desc_lower.str.contains('aire acondicionado|air conditioning|air con', na=False)
@@ -76,7 +78,7 @@ def limpiar_y_homogeneizar():
     print(f"✅ Proceso completado: {total_inicial} registros iniciales -> {len(df_limpio)} registros limpios y homogeneizados.")
     print(f"📁 Guardado en: {ARCHIVO_SALIDA}")
     return df_limpio
-
+# --- FIN BLOQUE GENERADO CON IA ---
 
 def filtrar_habitaciones_usuario():
     """
@@ -134,7 +136,7 @@ def mostrar_resumen_comparativo():
     if not os.path.exists(ARCHIVO_SALIDA):
         print("⚠️ Primero debes generar el dataset limpio (Opción 2).")
         return
-
+# --- INICIO BLOQUE GENERADO CON IA ---
     df = pd.read_csv(ARCHIVO_SALIDA, encoding="utf-8-sig")
     print("\n--- RESUMEN COMPARATIVO: IDEALISTA vs HOUSINGANYWHERE ---")
     resumen = df.groupby('fuente').agg(
@@ -146,3 +148,4 @@ def mostrar_resumen_comparativo():
         pct_cama_doble=('cama_doble', lambda x: x.mean() * 100)
     ).round(2)
     print(resumen.to_string())
+# --- FIN BLOQUE GENERADO CON IA ---
