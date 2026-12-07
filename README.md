@@ -45,15 +45,26 @@ alojamiento_estudiantil_valencia_ATD/
 
 ## Instalación y Ejecución
 
-```bash
-pip install -r requirements.txt
-cd src
-```
+> **Nota importante:** El repositorio está organizado en `src/` (código) y `data/` (datasets) por claridad documental. **Para ejecutar el programa, copia los scripts de `src/` y los archivos `.csv` de `data/` dentro de una misma carpeta de trabajo** antes de lanzar los comandos.
 
-### 1. Ejecución Local Unificada
-```bash
-python main.py
-```
+1. Instala las dependencias:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+2. Reúne los scripts y los CSV en el mismo directorio (si clonas el repositorio):
+   * **En Linux / macOS:**
+     ```bash
+     cp src/*.py data/*.csv .
+     ```
+   * **En Windows (CMD / PowerShell):**
+     ```cmd
+     copy src\*.py . && copy data\*.csv .
+     ```
+
+3. Ejecuta el modo deseado:
+   * **Modo local unificado:** `python main.py`
+   * **Modo red TCP (puerto `10000`):** ejecuta `python servidor.py` en una terminal y `python cliente.py` en otra.
 
 ### 2. Ejecución Cliente-Servidor TCP (Puerto 10000)
 En una terminal (servidor):
