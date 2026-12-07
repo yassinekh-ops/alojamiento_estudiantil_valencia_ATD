@@ -5,21 +5,32 @@
 
 ---
 
-## Acceso Rápido a la Documentación
+## Acceso Rápido a la Documentación y Datos
 * **[Memoria Técnica Completa (PDF)](docs/Memoria_Proyecto_ATD.pdf)** — Arquitectura, diseño ETL, análisis estadístico y evidencias en Polilabs.
 * **[Ficha Técnica del Proyecto (PDF)](docs/Ficha_Tecnica_ATD_UPV.pdf)** — Resumen ejecutivo, inventario de código y especificaciones técnicas.
-* **[Dataset Maestro Limpio (CSV)](dataset_master_valencia_limpio.csv)** — **233 habitaciones** unificadas y depuradas (`120` Idealista + `113` HousingAnywhere).
+* **[Diapositivas de la Defensa (PDF)](docs/Presentacion_ATD_Valencia.pdf)** — Presentación visual del proyecto.
+* **[Dataset Maestro Limpio (CSV)](data/dataset_master_valencia_limpio.csv)** — **233 habitaciones** unificadas y depuradas (`120` Idealista + `113` HousingAnywhere).
 
 ---
 
-## Descripción del Sistema
-Pipeline modular de extremo a extremo que extrae anuncios de alquiler de habitaciones para estudiantes en Valencia desde **Idealista** y **HousingAnywhere**, unifica sus esquemas, aplica minería de textos mediante expresiones regulares (ES/EN) y habilita consultas interactivas tanto en **local** como en **red mediante sockets TCP**.
+## Estructura del Repositorio
 
-### Arquitectura en 4 Fases
-1. **Fase 1 · Extracción Superficial (`scraper_idealista.py`, `scraper_housinganywhere.py`):** Captura de precio, ubicación y URL superando *lazy loading* mediante *scroll* JS y paginación dinámica.
-2. **Fase 2 · Extracción Profunda (`fase2_idealista.py`, `fase2_housing.py`):** Despliegue de botones *"Leer más"* con JavaScript y evasión anti-bot (**DataDome**) mediante `undetected-chromedriver` y retardos aleatorios.
-3. **Fase 3 · Limpieza y Minería de Textos (`modulo_limpieza_filtrado.py`):** Homogeneización a 9 columnas, filtrado de precios válidos (`100 € – 2000 €`) y extracción de 4 variables booleanas (`aire_acondicionado`, `cama_doble`, `gastos_incluidos`, `solo_estudiantes`).
-4. **Fase 4 · Consulta Local y Red TCP (`main.py`, `servidor.py`, `cliente.py`):** Orquestador CLI local de 5 opciones y arquitectura Cliente-Servidor sobre TCP (puerto `10000`) validada en Linux (**Polilabs UPV**).
+```text
+alojamiento_estudiantil_valencia_ATD/
+├── data/               # Datasets intermedios y dataset maestro limpio (233 registros)
+├── docs/               # Memoria técnica, ficha técnica UPV y presentación en PDF
+├── src/                # Módulos Python del pipeline ETL (Fases 1–3) y red TCP (Fase 4)
+├── README.md           # Documentación principal del proyecto
+└── requirements.txt    # Dependencias de Python necesarias
+```
+
+---
+
+## Arquitectura en 4 Fases
+1. **Fase 1 · Extracción Superficial (`src/scraper_idealista.py`, `src/scraper_housinganywhere.py`):** Captura de precio, ubicación y URL superando *lazy loading* mediante *scroll* JS y paginación dinámica.
+2. **Fase 2 · Extracción Profunda (`src/fase2_idealista.py`, `src/fase2_housing.py`):** Despliegue de botones *"Leer más"* con JavaScript y evasión anti-bot (**DataDome**) mediante `undetected-chromedriver` y retardos aleatorios.
+3. **Fase 3 · Limpieza y Minería de Textos (`src/modulo_limpieza_filtrado.py`):** Homogeneización a 9 columnas, filtrado de precios válidos (`100 € – 2000 €`) y extracción de 4 variables booleanas (`aire_acondicionado`, `cama_doble`, `gastos_incluidos`, `solo_estudiantes`).
+4. **Fase 4 · Consulta Local y Red TCP (`src/main.py`, `src/servidor.py`, `src/cliente.py`):** Orquestador CLI local de 5 opciones y arquitectura Cliente-Servidor sobre TCP (puerto `10000`) validada en Linux (**Polilabs UPV**).
 
 ---
 
@@ -37,6 +48,7 @@ Pipeline modular de extremo a extremo que extrae anuncios de alquiler de habitac
 
 ```bash
 pip install -r requirements.txt
+cd src
 ```
 
 ### 1. Ejecución Local Unificada
