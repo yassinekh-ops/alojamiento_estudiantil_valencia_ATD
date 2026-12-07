@@ -8,7 +8,6 @@
 ## Acceso Rápido a la Documentación y Datos
 * **[Memoria Técnica Completa (PDF)](docs/Memoria_Proyecto_ATD.pdf)** — Arquitectura, diseño ETL, análisis estadístico y evidencias en Polilabs.
 * **[Ficha Técnica del Proyecto (PDF)](docs/Ficha_Tecnica_ATD_UPV.pdf)** — Resumen ejecutivo, inventario de código y especificaciones técnicas.
-* **[Diapositivas de la Defensa (PDF)](docs/Presentacion_ATD_Valencia.pdf)** — Presentación visual del proyecto.
 * **[Dataset Maestro Limpio (CSV)](data/dataset_master_valencia_limpio.csv)** — **233 habitaciones** unificadas y depuradas (`120` Idealista + `113` HousingAnywhere).
 
 ---
@@ -18,7 +17,7 @@
 ```text
 alojamiento_estudiantil_valencia_ATD/
 ├── data/               # Datasets intermedios y dataset maestro limpio (233 registros)
-├── docs/               # Memoria técnica, ficha técnica UPV y presentación en PDF
+├── docs/               # Memoria técnica y ficha técnica UPV
 ├── src/                # Módulos Python del pipeline ETL (Fases 1–3) y red TCP (Fase 4)
 ├── README.md           # Documentación principal del proyecto
 └── requirements.txt    # Dependencias de Python necesarias
