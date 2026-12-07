@@ -7,7 +7,7 @@
 
 ## Acceso Rápido a la Documentación y Datos
 * **[Memoria Técnica Completa (PDF)](docs/Memoria_Proyecto_ATD.pdf)** — Arquitectura, diseño ETL, análisis estadístico y evidencias en Polilabs.
-* **[Ficha Técnica del Proyecto (PDF)](docs/FICHA TÉCNICA — PROYECTO WEB SCRAPING UPV.pdf)** — Resumen ejecutivo, inventario de código y especificaciones técnicas.
+* **[Ficha Técnica del Proyecto (PDF)](docs/Ficha_Tecnica_ATD_UPV.pdf)** — Resumen ejecutivo, inventario de código y especificaciones técnicas.
 * **[Dataset Maestro Limpio (CSV)](data/dataset_master_valencia_limpio.csv)** — **233 habitaciones** unificadas y depuradas (`120` Idealista + `113` HousingAnywhere).
 
 ---
