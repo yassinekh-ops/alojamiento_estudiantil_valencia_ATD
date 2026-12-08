@@ -6,7 +6,7 @@ SERVIDOR_PUERTO = 10000
 
 def enviar_al_servidor(comando):
     """Abre conexión TCP con servidor.py, envía el comando y recibe toda la respuesta."""
-    # Capa base de conexión TCP (Práctica 8): crea el socket, conecta y envía el comando
+    # Capa base de conexión TCP : crea el socket, conecta y envía el comando
     socket_cliente = socket(AF_INET, SOCK_STREAM)
     try:
         socket_cliente.connect((SERVIDOR_IP, SERVIDOR_PUERTO))
