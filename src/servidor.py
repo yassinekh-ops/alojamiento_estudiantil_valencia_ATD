@@ -140,7 +140,7 @@ def procesar_peticion(mensaje):
         return "⚠️ Comando no reconocido. Usa: PIPELINE | LIMPIAR | FILTRAR; precio; ciudad; aire; gastos | RESUMEN"
 
 
-# --- Capa de Red TCP (base de la Práctica 8) ---
+# --- Capa de Red TCP ---
 socket_servidor = socket(AF_INET, SOCK_STREAM)  # Crea socket IPv4 orientado a conexión TCP
 socket_servidor.setsockopt(SOL_SOCKET, SO_REUSEADDR, 1)  # Permite reutilizar el puerto al reiniciar
 socket_servidor.bind(('', PUERTO))  # Escucha en todas las interfaces de red en el puerto 10000
