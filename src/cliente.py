@@ -1,32 +1,35 @@
 from socket import *  # Importa las funciones estándar de sockets TCP
 
-SERVIDOR_IP = "localhost"  # Cambiar por el hostname/IP del servidor si se usa en 2 PCs distintos
+SERVIDOR_IP = "localhost"
 SERVIDOR_PUERTO = 10000
 
 
 def enviar_al_servidor(comando):
     """Abre conexión TCP con servidor.py, envía el comando y recibe toda la respuesta."""
+    # Capa base de conexión TCP (Práctica 8): crea el socket, conecta y envía el comando
     socket_cliente = socket(AF_INET, SOCK_STREAM)
     try:
         socket_cliente.connect((SERVIDOR_IP, SERVIDOR_PUERTO))
         socket_cliente.sendall(comando.encode("utf-8"))
 
+        # --- INICIO BLOQUE GENERADO CON IA ---
+        # Recepción por bloques de 4096 bytes (4 KB) en bucle hasta EOF para evitar cortes en tablas largas
         fragmentos = []
         while True:
             datos = socket_cliente.recv(4096)
-            if not datos:
+            if not datos:  # El servidor cerró la conexión (fin de transmisión)
                 break
             fragmentos.append(datos.decode("utf-8"))
 
         return "".join(fragmentos)
+        # --- FIN BLOQUE GENERADO CON IA ---
 
     except ConnectionRefusedError:
         return "\n❌ ERROR: No se puede conectar con el servidor. Arranca primero 'python3 servidor.py'."
     finally:
-        socket_cliente.close()
+        socket_cliente.close()  # Cierra siempre el socket tras recibir la respuesta
 
 
-# --- INICIO BLOQUE GENERADO CON IA ---
 def menu_principal():
     """Mismo menú interactivo de 5 opciones que main.py, ejecutando todo en remoto vía TCP."""
     while True:
@@ -58,6 +61,7 @@ def menu_principal():
             ciudad = input("Ciudad (ej. Valencia, Burjassot - Enter para todas): ").strip()
             aire = input("¿Requiere aire acondicionado? (s/n - Enter para cualquiera): ").strip().lower()
             gastos = input("¿Gastos incluidos? (s/n - Enter para cualquiera): ").strip().lower()
+            # Serializa los 4 filtros con el protocolo delimitado por ';'
             comando = f"FILTRAR; {precio}; {ciudad}; {aire}; {gastos}"
             print(enviar_al_servidor(comando))
 
@@ -73,4 +77,3 @@ def menu_principal():
 
 if __name__ == "__main__":
     menu_principal()
-# --- FIN BLOQUE GENERADO CON IA ---
